@@ -8,7 +8,7 @@ This tutorial builds a guestbook from an empty folder: a page that lists message
 
 ## 0. Create the project
 
-You need PHP 8.5+ and Composer (see [Installation](/documentation/installation/)). In an empty folder:
+You need PHP 8.6+ and Composer (see [Installation](/documentation/installation/)). In an empty folder:
 
 ```bash
 mkdir guestbook && cd guestbook

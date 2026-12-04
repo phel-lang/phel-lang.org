@@ -8,7 +8,7 @@ This page takes you from an empty folder to a running Phel project. You create t
 
 ## Requirements
 
-- **PHP 8.5+** (`php -v`)
+- **PHP 8.6+** (`php -v`)
 - **[Composer](https://getcomposer.org/)** (`composer --version`)
 
 No PHP on your machine? [Quick launch](/documentation/installation/#quick-launch-no-php-no-docker) runs Phel with one command. For the PHAR, Docker, or Nix, see [Installation](/documentation/installation/).
