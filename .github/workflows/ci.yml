@@ -187,6 +187,24 @@ jobs:
         if: runner.os == 'macOS'
         run: zsh -c 'source static/get && phel --version'
 
+      - name: Latest stops at the last Phel for PHP below 8.6
+        run: |
+          definitions="$(sed '/^if _phel_get_sourced; then/,$d' static/get)"
+          prefix="$RUNNER_TEMP/phel-cap"
+          log="$(mktemp)"
+          bash -c '
+            eval "$1"
+            _phel_get_resolve_latest() {
+              _PHEL_GET_PHEL_VERSION=1.0.0
+              _PHEL_GET_PHAR_URL=https://github.com/phel-lang/phel-lang/releases/download/v1.0.0/phel.phar
+            }
+            PREFIX="$2" _phel_get_main
+          ' _ "$definitions" "$prefix" 2>"$log"
+          grep -q "Phel 1.0.0 needs PHP 8.6, using Phel 1.0.0-rc3" "$log" || { cat "$log"; exit 1; }
+          grep -q 'phel-1.0.0-rc3/phel.phar' "$prefix/bin/phel" || { cat "$prefix/bin/phel"; exit 1; }
+          out="$("$prefix/bin/phel" --version)"
+          test "$out" = 'Phel v1.0.0-rc3' || { echo "expected Phel v1.0.0-rc3, got: $out"; exit 1; }
+
       - name: Pinning PHEL_VERSION resolves that release
         run: |
           out="$(PHEL_VERSION=0.50.0 bash static/get --version)"
