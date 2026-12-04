@@ -74,7 +74,7 @@ phel run src/main.phel
 
 | Variable | Default | Effect |
 |---|---|---|
-| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.0.0-rc3` |
+| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.0.0-rc3`. On PHP below 8.6, `latest` stops at `1.0.0-rc3`, the last release that runs there |
 | `PHP_VERSION` | `8.5.8` | Pin a [static PHP build](https://dl.static-php.dev/static-php-cli/common/). Only the default has a pinned checksum |
 | `PREFIX` | `${TMPDIR}/phel-quick`, or `/tmp/phel-quick-$UID` | Where everything is downloaded |
 | `PHEL_FORCE` | `0` | `1` downloads again instead of reusing |
