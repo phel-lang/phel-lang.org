@@ -17,6 +17,9 @@
 # The one-liner approach follows ingydotnet's clojure.cc / in-1.cc.
 
 _PHEL_GET_PHP_DEFAULT=8.5.8
+# Newest Phel that runs on PHP below 8.6. Phel 1.0.0 needs PHP 8.6, and
+# static-php-cli has no PHP 8.6 build yet, so `latest` falls back to this.
+_PHEL_GET_LAST_FOR_PHP85=1.0.0-rc3
 
 _phel_get_say() { printf '[phel] %s\n' "$*" >&2; }
 
@@ -125,6 +128,9 @@ _phel_get_cached_latest() {
         if (!preg_match("/^[0-9][0-9A-Za-z._-]*$/D", $version)) {
             continue;
         }
+        if (PHP_VERSION_ID < 80600 && version_compare($version, $argv[2], ">")) {
+            continue;
+        }
         if ($best === null || version_compare($version, $best, ">")) {
             $best = $version;
         }
@@ -133,7 +139,7 @@ _phel_get_cached_latest() {
         exit(1);
     }
     echo $best;
-  ' "$1"
+  ' "$1" "$_PHEL_GET_LAST_FOR_PHP85"
 }
 
 _phel_get_resolve_latest() {
@@ -171,6 +177,12 @@ _phel_get_resolve_latest() {
       ;;
   esac
   _PHEL_GET_PHAR_URL="$url"
+}
+
+_phel_get_too_new_for_php() {
+  # shellcheck disable=SC2016 # The variables below belong to PHP, not the shell.
+  "$1" -r 'exit(PHP_VERSION_ID < 80600 && version_compare($argv[1], $argv[2], ">") ? 0 : 1);' \
+    "$2" "$_PHEL_GET_LAST_FOR_PHP85"
 }
 
 _phel_get_verify() {
@@ -301,6 +313,11 @@ _phel_get_main() {
     _phel_get_resolve_latest "$prefix" "$php_bin" "$force" || return 1
     phel_version="$_PHEL_GET_PHEL_VERSION"
     local phar_url="$_PHEL_GET_PHAR_URL"
+    if _phel_get_too_new_for_php "$php_bin" "$phel_version"; then
+      _phel_get_say "Phel $phel_version needs PHP 8.6, using Phel $_PHEL_GET_LAST_FOR_PHP85 on PHP $php_version; set PHP_VERSION to a PHP 8.6 static build to get $phel_version"
+      phel_version="$_PHEL_GET_LAST_FOR_PHP85"
+      phar_url="https://github.com/phel-lang/phel-lang/releases/download/v$phel_version/phel.phar"
+    fi
   else
     local phar_url="https://github.com/phel-lang/phel-lang/releases/download/v$phel_version/phel.phar"
   fi
@@ -386,10 +403,10 @@ _phel_get_cleanup() {
   local result_code="$1"
   unset -f _phel_get_say _phel_get_sha256 _phel_get_sha256_of _phel_get_fetch \
     _phel_get_check_path _phel_get_prepare_prefix _phel_get_latest_url_from_headers \
-    _phel_get_cached_latest _phel_get_resolve_latest _phel_get_verify \
+    _phel_get_cached_latest _phel_get_resolve_latest _phel_get_too_new_for_php _phel_get_verify \
     _phel_get_main _phel_get_sourced _phel_get_cleanup 2>/dev/null
   unset _PHEL_GET_BIN _PHEL_GET_PHAR_URL _PHEL_GET_PHEL_VERSION \
-    _PHEL_GET_PHP_DEFAULT _phel_get_status
+    _PHEL_GET_PHP_DEFAULT _PHEL_GET_LAST_FOR_PHP85 _phel_get_status
   return "$result_code"
 }
 
