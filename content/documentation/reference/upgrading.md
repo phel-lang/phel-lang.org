@@ -45,7 +45,7 @@ A `:refer` of a private name fails the same way. `^:dynamic` and `^:redef` fns s
 
 | Old | New |
 |---|---|
-| Older PHP | PHP 8.6 is the minimum |
+| Older PHP | PHP 8.5 is the minimum |
 | `"\400"` (octal escape above `\377`) compiled to NUL | Compile error. Use a valid escape |
 | `Phel\Filesystem\FilesystemFacadeInterface` | `Phel\Shared\Facade\FilesystemFacadeInterface` |
 | `Phel\Fiber\FiberFacadeInterface` | Type-hint `Phel\Fiber\FiberFacade` |
