@@ -22,7 +22,7 @@ Every Phel file starts with `ns`. The name has parts separated by `.`, and the l
   (:require-file "helpers.php"))         ; PHP file
 ```
 
-`ns` also sets `*ns*` to the current namespace name. The backslash separator (`hello\world`) still parses but prints a deprecation warning.
+`ns` accepts a docstring and an attribute map after the name, and `(:refer-clojure :exclude [...])` or `:only [...]` controls which core names a namespace sees. `ns` also sets `*ns*` to the current namespace name. `ns-name` and `the-ns` read it back. The backslash separator (`hello\world`) still parses but prints a deprecation warning.
 
 {% <php_note> %}
 Phel uses `.` between namespace parts, `:require` for Phel modules and `:use` for PHP classes. You call a module function with `/`, not `::`.

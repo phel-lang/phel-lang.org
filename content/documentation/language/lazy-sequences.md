@@ -57,14 +57,18 @@ For side effects over a collection, prefer `foreach` or `doseq`. They are eager 
 
 ## Pitfalls
 
-### Side effects run in chunks
+### Side effects run on first read
 
-A lazy sequence can compute more values than you read. Side effects inside `map` run for those extra values too, and at a time you do not control:
+A lazy sequence runs nothing until you read it, and errors in its source or arguments surface at that first read, not where you build it. Side effects inside `map` run when you read each value, at a time you do not control:
 
 ```phel
 (def xs (take 5 (map (fn [x] (println x) x) (range 100))))
-; prints 0 through 5 when defined: six side effects for five results
+; prints nothing when defined
+(vec xs)
+; prints 0 through 4 here
 ```
+
+A chunked source such as a vector can compute a few values past the one you read.
 
 Keep side effects out of lazy pipelines. Use `foreach` or `doseq`.
 
