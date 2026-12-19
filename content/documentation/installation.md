@@ -64,9 +64,9 @@ php phel.phar run src/main.phel
 
 The PHAR reads each Phel library in `vendor/` and loads `vendor/autoload.php` for PHP classes. `php phel.phar init` writes no `composer.json`; the first `composer require` creates one.
 
-Phel libraries depend on `phel-lang/phel-lang`, so Composer also puts a copy of Phel in `vendor/`. The PHAR ignores that copy and keeps its own standard library. When the versions differ, it prints a warning. Run `./vendor/bin/phel` to use the vendored version instead.
+Phel libraries depend on `phel-lang/phel-lang`, so Composer also puts a copy of Phel in `vendor/`. The PHAR ignores that copy and keeps its own standard library. `php phel.phar doctor` warns about the copy. Run `./vendor/bin/phel` to use the vendored version instead.
 
-When the PHAR and `vendor/` hold the same PHP package, classes load from the PHAR first. `php phel.phar doctor` lists the Phel libraries it found and any package whose versions differ.
+When the PHAR and `vendor/` hold the same PHP package, classes load from the PHAR first, unless Composer loads them earlier through `autoload.files`; the PHAR then prints a warning. `doctor` also lists the Phel libraries it found and any package whose versions differ.
 
 To upgrade, download a newer `phel.phar` over the old one.
 
