@@ -40,7 +40,7 @@ Two deprecations print without the flag:
 
 ## PHP and platform support
 
-- `1.x` requires **PHP 8.5 or newer**. Raising the minimum is breaking, so from `1.0.0` it is frozen until `2.0.0`.
+- `1.x` requires **PHP 8.6 or newer**. Raising the minimum is breaking, so from `1.0.0` it is frozen until `2.0.0`.
 - CI tests every PHP minor from the minimum to the newest stable. A new PHP minor is added within one Phel minor of its release.
 - A PHP minor is never dropped inside a major, even after PHP ends its security support.
 

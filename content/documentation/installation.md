@@ -4,7 +4,7 @@ weight = 3
 description = "Install Phel with Composer, the PHAR, a one-line script, Docker, or Nix, then check your setup with phel doctor."
 +++
 
-All methods need **PHP 8.5+**, except [Quick launch](#quick-launch-no-php-no-docker) and Docker, which bring their own PHP.
+All methods need **PHP 8.6+**, except [Quick launch](#quick-launch-no-php-no-docker) and Docker, which bring their own PHP.
 
 ## Which method?
 
@@ -74,7 +74,7 @@ phel run src/main.phel
 
 | Variable | Default | Effect |
 |---|---|---|
-| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.0.0-rc3`. On PHP below 8.6, `latest` stops at `1.0.0-rc3`, the last release that runs there |
+| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.0.0`. On PHP below 8.6, `latest` stops at `1.0.0-rc3`, the last release that runs there |
 | `PHP_VERSION` | `8.5.8` | Pin a [static PHP build](https://dl.static-php.dev/static-php-cli/common/). Only the default has a pinned checksum |
 | `PREFIX` | `${TMPDIR}/phel-quick`, or `/tmp/phel-quick-$UID` | Where everything is downloaded |
 | `PHEL_FORCE` | `0` | `1` downloads again instead of reusing |
@@ -93,7 +93,7 @@ The script runs on your machine, so [read it first](https://github.com/phel-lang
 Open a live Phel REPL with no files and no install:
 
 ```bash
-docker run --rm -it php:8.5-cli sh -c \
+docker run --rm -it php:8.6-cli sh -c \
   "curl -sL https://phel-lang.org/phar -o /tmp/phel.phar && php /tmp/phel.phar repl"
 ```
 

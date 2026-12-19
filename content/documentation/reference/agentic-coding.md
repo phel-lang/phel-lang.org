@@ -35,7 +35,7 @@ Rules first, reasons second. Check with `phel doc` before you deviate.
 | `(new Foo arg)`, `(.m obj)`, `(Foo/m)` | `php/new`, `php/->`, `php/::` | Those are a `PHEL012` error since 0.52 |
 | Check Clojure-looking forms first ([Phel is not Clojure](#phel-is-not-clojure)) | porting Clojure blindly | PHP target: different stdlib and concurrency |
 
-Phel is a functional Lisp that compiles to plain PHP (8.5+), with immutable data and macros. Source files end in `.phel`; config lives in `phel-config.php` (see [Configuration](/documentation/reference/configuration/)).
+Phel is a functional Lisp that compiles to plain PHP (8.6+), with immutable data and macros. Source files end in `.phel`; config lives in `phel-config.php` (see [Configuration](/documentation/reference/configuration/)).
 
 ## CLI
 

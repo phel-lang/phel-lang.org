@@ -28,7 +28,7 @@ Most Clojure forms work the same in Phel, so this page lists what is different: 
 
 | Clojure | Phel | Notes |
 |---|---|---|
-| JVM, JARs, classpath | PHP 8.5+ | Compiles to PHP and runs with your PHP binary |
+| JVM, JARs, classpath | PHP 8.6+ | Compiles to PHP and runs with your PHP binary |
 | `deps.edn`, Leiningen | Composer (`composer.json`) + `phel-config.php` | `composer require phel-lang/phel-lang` |
 | `lein repl`, `lein test`, uberjar | `phel repl`, `phel test`, `phel build` | `phel build` compiles to PHP |
 | `(:require [foo.bar :as b])` | `(:require foo.bar :as b)` | The vector is optional. `clojure.string` is `phel.string`. See [Namespaces](/documentation/language/namespaces/) |
