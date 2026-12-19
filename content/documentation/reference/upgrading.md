@@ -1,11 +1,11 @@
 +++
 title = "Upgrading"
 weight = 5
-description = "What breaks in each Phel release from 0.54 back to 0.46, the one-line fix for each change, and the steps to run after every bump."
+description = "What breaks in each Phel release from 1.0 back to 0.46, the one-line fix for each change, and the steps to run after every bump."
 aliases = ["/documentation/upgrading/"]
 +++
 
-Breaking changes from 0.54 back to 0.46, newest first, with the fix for each. Read each section between your current version and the target. Each version's full notes are in [Releases](/releases/); older versions are in [the changelog](https://github.com/phel-lang/phel-lang/blob/main/CHANGELOG.md).
+Breaking changes from 1.0 back to 0.46, newest first, with the fix for each. Read each section between your current version and the target. Each version's full notes are in [Releases](/releases/); older versions are in [the changelog](https://github.com/phel-lang/phel-lang/blob/main/CHANGELOG.md).
 
 ## How to upgrade
 
@@ -26,7 +26,48 @@ Breaking changes from 0.54 back to 0.46, newest first, with the fix for each. Re
 
 Never skip the cache clear. Compiled PHP from an older install can reference renamed core types and fail to load.
 
-Going to 1.0 from 0.49 or later? Follow [the 1.0 upgrade guide](https://github.com/phel-lang/phel-lang/blob/main/docs/migration/upgrade-0.49-to-1.0.md).
+Going to 1.0 from 0.49 or later? Read [1.0](#1-0) below, then the [full 1.0 upgrade guide](https://github.com/phel-lang/phel-lang/blob/main/docs/migration/upgrade-0.49-to-1.0.md). Run `phel lint` after upgrading: it finds invalid bindings, malformed literals and conflicting names.
+
+## 1.0
+
+`1.0.0` freezes the language, the PHP embedding API and the documented CLI for every `1.x` ([stability policy](/documentation/reference/stability/)). Rebuild apps and PHP exports after upgrading: the runtime must match the build version.
+
+| Old | New |
+|---|---|
+| PHP 8.5 | PHP 8.6 or later, with `filter`, `phar`, `tokenizer` and `zlib`. Allow `gacela-project/gacela` `^2.8` |
+| `push`, `put`, `unset`, `put-in`, `unset-in`, `values`, `function?`, `hash-map?`, `id`, `str-contains?`, `set-meta!` | Removed (`PHEL001`). Use `conj`, `assoc`, `dissoc`, `assoc-in`, `dissoc-in`, `vals`, `fn?`, `map?`, `identical?`, `phel.string/contains?`, `reset-meta!` |
+| `\|(...)`, `,` and `,@`, `foo$`, `#` and `#\| \|#` comments | Removed. Use `#(...)`, `~` and `~@`, `foo#`, `;` and `;;`. A comma is whitespace, so `` `(f ,x) `` quotes `x` instead of failing |
+| `php/new`, `php/->`, `php/::` as source, `(set-var ...)` | `PHEL012` error. Use `(new Foo)`, `(.m obj)`, `(Foo/m)`, `alter-var-root` |
+| `php/PDO::ATTR_ERRMODE` | `PHEL007` error. Write `PDO/ATTR_ERRMODE` |
+| Unnamed keywords, invalid regexes, numbers such as `08` and `1_` | `PHEL120` error |
+| `~` or `~@` outside a quasiquote, `\|(...)` inside `#(...)` | `PHEL210` error |
+| Names that differ only by case, duplicate `case` constants, map keys or set elements | `PHEL004`, `PHEL005`, `PHEL203` errors |
+| `recur this ...` in an inline `deftype` method; `recur` inside `foreach`, `doseq`, `dotimes`, `dofor` | `(recur (dec n))` without `this`; use an inner `loop` (`PHEL010`) |
+| Protocol arities in several forms | One form: `(m [this] [this x])` |
+| `(take 1 {:a 1})` gave `(1)` | Sequence functions and `phel.walk` see `[key value]` entries: `([:a 1])`. Use `vals` for values |
+| `rest` and `next` on PHP arrays kept keys | Return vectors of values. Use `to-array` for PHP calls |
+| `(sort ["10" "9" "2"])` gave `["2" "9" "10"]` | Strings sort by byte: `["10" "2" "9"]`. Use `(sort-by parse-double xs)` for numeric strings |
+| `compare` on maps, sets, atoms, fns | Throws. Use `sort-by` with a key, or `sorted-map-by` and `sorted-set-by` with a comparator |
+| Lazy sequence errors threw at the call | They throw on first read. A failed generator throws `RuntimeException` on later reads |
+| `:or` defaults in map destructuring ran for missing keys only | They run once per bound name, present or not. Use `(if (contains? m :x) (:x m) (f))` for missing-key side effects |
+| `rand-int` could return its upper bound | It excludes it. Use `(rand-int (inc n))` |
+| `(phel.string/join ", " [true false])` gave `1, ` | `true, false`. `php/strval` keeps the PHP form |
+| `split` and `split-lines` kept trailing empty strings | They drop them. Pass `-1` as the limit to `split` to keep them |
+| Regexes matched bytes | They match Unicode code points and reject invalid UTF-8. Use a delimited pattern without `u`, such as `"/./"`, for bytes |
+| `replace` with a plain string treated `$1` as a group | Replacements are literal for plain string matches. Use `re-quote-replacement` for regex matches |
+| `:doc` held the signature | `:doc` holds the docstring. Read `(:arglists (meta #'f))` |
+| Metadata on keywords | Throws. Attach it to the containing map or symbol |
+| Watch callbacks received a stripped key | They receive the original key, namespace included |
+| `phel.http-client` followed any scheme or redirect | `http` and `https` only, at most 20 redirects. `phel.http` ignores `X-Forwarded-Proto` unless you pass `{:trusted-proxy? true}` |
+| `phel.json/encode` and `decode` returned `false` or nil on error | They throw `JsonException` |
+| Invalid commands exited 1 | They exit 2. Exit 1 means the command found a problem |
+| 0-based columns in machine output | 1-based in diagnostics, deprecation notices and `analyze`. LSP stays 0-based |
+| `phel mutate --reporter` | `phel mutate --format` |
+| `phel lint` ignored compile errors | It fails on them. Turn off with `{:rules {:phel/compile-error :off}}` |
+| `phel/duplicate-key` lint setting | Removed. The reader rejects duplicate keys |
+| PHP API: `LoadClasspath::NAMESPACE`, `DynamicScope::$anyActive`, `LazySeqEquality` | `LoadClasspath::NS`; no replacement; `SequentialEquality`. Import `EmitterResult`, `ReaderResult` and `BuildOptions` from `Phel\Shared` |
+
+Backslash namespace separators (`my-app\core`) still work through `1.x`. Move to dots with [the migration guide](https://github.com/phel-lang/phel-lang/blob/main/docs/migration/backslash-to-dot.md).
 
 ## 0.54
 

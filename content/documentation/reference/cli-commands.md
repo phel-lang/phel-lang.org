@@ -36,6 +36,7 @@ Each command below shows its main flags and an example. `vendor/bin/phel help <c
 | [`cache:warm`](#caches) | | Warm module caches for production |
 | [`ns`](#tooling-commands) | `loaded-ns` | List or inspect loaded namespaces |
 | [`analyze`, `index`, `api-daemon`](#tooling-commands) | | JSON output for tools |
+| [`mcp`](#mcp) | | Serve Phel to coding agents over MCP (experimental) |
 | [`agent-install`](#agent-install) | | Install AI agent skill files |
 | [`completion`](#shell-completion) | | Print a shell completion script |
 
@@ -94,7 +95,7 @@ vendor/bin/phel test tests/app/math-test.phel
 vendor/bin/phel test --filter=greet --parallel=auto
 ```
 
-Other flags select tests by tag or namespace, pick a reporter, re-run failures, shuffle order, and measure coverage. [Testing](/documentation/guides/testing/#choose-which-tests-run) explains each one.
+`--timeout=<seconds>` stops a namespace that runs too long, names the last test and continues (with `--parallel`, not `--watch`). Other flags select tests by tag or namespace, pick a reporter, re-run failures, shuffle order, and measure coverage. [Testing](/documentation/guides/testing/#choose-which-tests-run) explains each one.
 
 ## Evaluate an expression
 
@@ -307,6 +308,10 @@ Mutates every `defn` and reports the mutants your tests do not catch. The unmuta
 | `--changed[=REF]` | Mutate only changed files |
 | `--tests=PATH` | Tests to run against each mutant. Repeatable. Default: the test dirs |
 | `--parallel=N` | Worker count, or `auto` |
+| `--exclude=TAG` | Skip mutants with this tag. Repeatable |
+| `--format=FORMAT` | Output format. Replaces `--reporter` |
+
+An empty baseline (no mutants to run) exits 1.
 
 ## Check your environment
 
@@ -357,6 +362,19 @@ vendor/bin/phel agent-install --auto     # agents detected in this project
 ```
 
 Installs a skill file and a shared `.agents/` docs tree for Claude, Cursor, Codex, Gemini, Copilot or Aider. Platforms and flags: [Agentic Coding](/documentation/reference/agentic-coding/#installed-agent-skills).
+
+## MCP
+
+```bash
+claude mcp add phel -- vendor/bin/phel mcp --project-dir "$PWD"
+vendor/bin/phel agent-install claude --mcp
+```
+
+Experimental, outside the [stability policy](/documentation/reference/stability/). Serves evaluation, tests, lint, docs and navigation to a coding agent as [Model Context Protocol](https://modelcontextprotocol.io/specification/) tools over stdio. `eval`, `analyze` and `doc` run in fresh processes; evaluation times out after 30 seconds by default. `--project-dir` picks the project, otherwise the working directory's project is used. `agent-install <claude|codex|cursor> --mcp` adds the `phel` entry to `.mcp.json`, `.codex/config.toml` or `.cursor/mcp.json`, and `--uninstall` removes it.
+
+## Exit codes
+
+Invalid commands, unknown options and missing arguments exit `2`, with the error on stderr. Exit `1` means the command ran and found a problem: a failing test, a lint error, a file that does not compile. Environment switches such as `PHEL_WARN_DEPRECATIONS` accept `1`, `true`, `yes`, `on` and `0`, `false`, `no`, `off`; empty means unset. Machine output (`lint --format=json`, `analyze`, deprecation notices) uses 1-based columns; the language server stays 0-based. The full table per command is in the [CLI reference](https://github.com/phel-lang/phel-lang/blob/main/docs/cli-reference.md).
 
 ## Shell completion
 
