@@ -20,8 +20,8 @@ aliases = ["/documentation/why-phel/", "/documentation/reference/in-the-wild/"]
       <a href="/practice/" class="homepage-hero-link">Practice exercises <span aria-hidden="true">&rarr;</span></a>
     </div>
     <ul class="homepage-facts" aria-label="Production facts">
-      <li>Requires <strong>PHP 8.5+</strong></li>
-      <li>Pre-1.0. Read the <a href="/documentation/reference/stability/">stability policy</a></li>
+      <li>Requires <strong>PHP 8.6+</strong></li>
+      <li>Stable since 1.0. Read the <a href="/documentation/reference/stability/">stability policy</a></li>
       <li>PHP-FPM, FrankenPHP or RoadRunner. <a href="/documentation/guides/deployment/">Deploy guide</a></li>
     </ul>
   </div>
@@ -251,7 +251,7 @@ aliases = ["/documentation/why-phel/", "/documentation/reference/in-the-wild/"]
 <p class="homepage-tab-caption"><strong>Docker:</strong> Requires Docker. Downloads the PHP image and Phel PHAR, then opens a REPL.</p>
 
 ```bash
-docker run --rm -it php:8.5-cli sh -c \
+docker run --rm -it php:8.6-cli sh -c \
   "curl -sL https://phel-lang.org/phar -o /tmp/phel.phar \
   && php /tmp/phel.phar repl"
 ```
@@ -270,7 +270,7 @@ bash <(curl -sL https://phel-lang.org/get) repl
 
   <div class="homepage-tab-panel" data-panel="composer" role="tabpanel" hidden>
 
-<p class="homepage-tab-caption"><strong>Composer:</strong> Requires PHP 8.5+ and Composer. Add Phel to an existing PHP project.</p>
+<p class="homepage-tab-caption"><strong>Composer:</strong> Requires PHP 8.6+ and Composer. Add Phel to an existing PHP project.</p>
 
 ```bash
 composer require phel-lang/phel-lang
@@ -281,7 +281,7 @@ vendor/bin/phel repl
 
   <div class="homepage-tab-panel" data-panel="phar" role="tabpanel" hidden>
 
-<p class="homepage-tab-caption"><strong>PHAR:</strong> Requires PHP 8.5+ and curl. No Composer required.</p>
+<p class="homepage-tab-caption"><strong>PHAR:</strong> Requires PHP 8.6+ and curl. No Composer required.</p>
 
 ```bash
 curl -L https://phel-lang.org/phar -o phel.phar
@@ -308,7 +308,7 @@ php phel.phar repl
   </details>
   <details class="faq-item" id="is-phel-production-ready">
     <summary class="faq-q">Is Phel production-ready?</summary>
-    <div class="faq-a">Phel is pre-1.0, but the core language and tooling are stable and tested: a good fit for side projects, CLI apps, internal tools, and prototypes. Breaking changes can still land between minor releases, so it isn't LTS-grade enterprise-stable yet. The <a href="/documentation/reference/stability/">stability policy</a> spells out what <code>1.0</code> will freeze, and the <a href="/documentation/guides/deployment/">deployment guide</a> covers FPM and worker runtimes. The community is small but active; <a href="https://github.com/phel-lang/awesome-phel">awesome-phel</a> lists libraries, tools, and projects.</div>
+    <div class="faq-a">Yes. Phel 1.0 is out, and the language, the PHP embedding API and the documented CLI stay compatible for every <code>1.x</code>. It is a good fit for CLI apps, web services, internal tools and prototypes. The community is small, so check that the libraries you need exist. The <a href="/documentation/reference/stability/">stability policy</a> spells out what <code>1.x</code> freezes, and the <a href="/documentation/guides/deployment/">deployment guide</a> covers FPM and worker runtimes. The community is small but active; <a href="https://github.com/phel-lang/awesome-phel">awesome-phel</a> lists libraries, tools, and projects.</div>
   </details>
   <details class="faq-item" id="can-i-call-php-libraries">
     <summary class="faq-q">Can I call PHP libraries from Phel?</summary>
@@ -332,7 +332,7 @@ php phel.phar repl
   </details>
   <details class="faq-item" id="what-php-version-do-i-need">
     <summary class="faq-q">What PHP version do I need?</summary>
-    <div class="faq-a">The current release targets PHP 8.5 or later. Earlier Phel versions support older PHP releases if you need them.</div>
+    <div class="faq-a">The current release targets PHP 8.6 or later. Earlier Phel versions support older PHP releases if you need them.</div>
   </details>
   <details class="faq-item" id="where-do-i-get-help">
     <summary class="faq-q">Where do I get help?</summary>

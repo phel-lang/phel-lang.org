@@ -5,7 +5,7 @@ description = "What a Phel version promises: language, embedding and command-lin
 aliases = ["/documentation/stability/"]
 +++
 
-Phel is at **{{ <phel_version /> }}**. This page describes what `1.x` will guarantee. `0.x` can still break, and [the changelog](https://github.com/phel-lang/phel-lang/blob/main/CHANGELOG.md) marks each such change **BREAKING**. The full policy and its reasoning are in [docs/stability.md](https://github.com/phel-lang/phel-lang/blob/main/docs/stability.md).
+Phel is at **{{ <phel_version /> }}**. This page describes what every `1.x` release guarantees. [The changelog](https://github.com/phel-lang/phel-lang/blob/main/CHANGELOG.md) marks any change that needs your action **BREAKING**; coming from `0.x`, see [Upgrading](/documentation/reference/upgrading/#1-0). The full policy and its reasoning are in [docs/stability.md](https://github.com/phel-lang/phel-lang/blob/main/docs/stability.md).
 
 ## Three promises
 
@@ -40,7 +40,7 @@ Two deprecations print without the flag:
 
 ## PHP and platform support
 
-- `1.x` requires **PHP 8.5 or newer**. Raising the minimum is breaking, so from `1.0.0` it is frozen until `2.0.0`.
+- `1.x` requires **PHP 8.6 or newer**. Raising the minimum is breaking, so from `1.0.0` it is frozen until `2.0.0`.
 - CI tests every PHP minor from the minimum to the newest stable. A new PHP minor is added within one Phel minor of its release.
 - A PHP minor is never dropped inside a major, even after PHP ends its security support.
 

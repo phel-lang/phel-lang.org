@@ -30,7 +30,7 @@ input                   ; => {:name "Ada", :email "ada@example.com", :age 36}
 
 (def result (s/explain Signup {:name "Ada" :email "nope"}))
 (get result :errors)
-; => [{:path [:map :email], :in [:email], :schema [:re "/^[^@]+@[^@]+\$/"], :value "nope", :type :mismatch}]
+; => [{:path [:map :email], :in [:email], :schema [:re "/^[^@]+@[^@]+\$/u"], :value "nope", :type :mismatch}]
 
 (println (s/human-readable-explain result))
 ; Schema [:map ...] failed for value {:name Ada, :email nope}
