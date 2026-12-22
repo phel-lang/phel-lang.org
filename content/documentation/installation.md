@@ -120,7 +120,7 @@ For a Composer project, use the official `composer` image, which ships PHP and C
 
 ```bash
 docker run --rm -it -v "$PWD":/app -w /app composer \
-  create-project --stability dev phel-lang/cli-skeleton example-app
+  create-project phel-lang/cli-skeleton example-app
 
 cd example-app
 

@@ -16,7 +16,7 @@ No PHP on your machine? [Quick launch](/documentation/installation/#quick-launch
 ## Create a project
 
 ```bash
-composer create-project --stability dev phel-lang/cli-skeleton example-app
+composer create-project phel-lang/cli-skeleton example-app
 cd example-app
 ```
 
