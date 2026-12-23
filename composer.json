@@ -12,7 +12,7 @@
         "php": ">=8.6",
         "ext-json": "*",
         "phel-lang/phel-lang": "^1.0",
-        "gacela-project/gacela": "^2.2"
+        "gacela-project/gacela": "^2.9"
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",
