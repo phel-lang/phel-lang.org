@@ -16,8 +16,8 @@
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",
-        "phpunit/phpunit": "^10.5",
-        "symfony/var-dumper": "^7.4",
+        "phpunit/phpunit": "^13.5",
+        "symfony/var-dumper": "^8.0",
         "phpstan/phpstan": "^2.2"
     },
     "autoload": {
@@ -34,7 +34,7 @@
     "prefer-stable": true,
     "config": {
         "platform": {
-            "php": "8.6"
+            "php": "8.6.1"
         }
     },
     "scripts": {
