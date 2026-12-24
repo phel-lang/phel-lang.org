@@ -19,7 +19,7 @@ jobs:
       # Full history: scripts/generate-doc-dates.js reads each page's last
       # commit date, which a shallow clone reports as the checkout date.
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
