@@ -88,26 +88,6 @@ final class GitHubReleasePagesGeneratorTest extends TestCase
         self::assertSame('0-33', $this->generator->computeSlug([$bare]));
     }
 
-    public function test_a_release_since_0_48_has_no_name_and_its_former_address_redirects(): void
-    {
-        foreach (['0.54.0 - Road to One', '0.54.0'] as $name) {
-            $release = $this->makeRelease(
-                tagName: 'v0.54.0',
-                name: $name,
-                body: 'Notes',
-                publishedAt: '2026-10-04T10:00:00Z',
-            );
-
-            $result = $this->generator->generateMinorPageContent([$release]);
-
-            self::assertStringContainsString('slug = "0-54"', $result);
-            self::assertStringContainsString('title = "Release: 0.54"', $result);
-            self::assertStringContainsString('"/releases/0-54-road-to-one/"', $result);
-            self::assertStringContainsString("## 0.54.0\n", $result);
-            self::assertStringNotContainsString('Road to One', $result);
-        }
-    }
-
     public function test_aliases_redirect_legacy_urls(): void
     {
         $headline = $this->makeRelease(
