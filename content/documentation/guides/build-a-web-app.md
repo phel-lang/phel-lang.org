@@ -56,7 +56,7 @@ Create `src/guestbook/app.phel`:
      [:head [:title "Guestbook"]]
      [:body
       [:h1 "Guestbook"]
-      [:ul (for [m :in entries] (entry-view m))]
+      [:ul (for [m entries] (entry-view m))]
       [:form {:method "post" :action "/"}
        [:input {:type "text" :name "name" :placeholder "Your name"}]
        [:input {:type "text" :name "message" :placeholder "Message"}]

@@ -1,11 +1,11 @@
 +++
 title = "Upgrading"
 weight = 5
-description = "What breaks in each Phel release from 1.0 back to 0.46, the one-line fix for each change, and the steps to run after every bump."
+description = "What breaks in each Phel release from 1.1 back to 0.46, the one-line fix for each change, and the steps to run after every bump."
 aliases = ["/documentation/upgrading/"]
 +++
 
-Breaking changes from 1.0 back to 0.46, newest first, with the fix for each. Read each section between your current version and the target. Each version's full notes are in [Releases](/releases/); older versions are in [the changelog](https://github.com/phel-lang/phel-lang/blob/main/CHANGELOG.md).
+Breaking changes from 1.1 back to 0.46, newest first, with the fix for each. Read each section between your current version and the target. Each version's full notes are in [Releases](/releases/); older versions are in [the changelog](https://github.com/phel-lang/phel-lang/blob/main/CHANGELOG.md).
 
 ## How to upgrade
 
@@ -27,6 +27,25 @@ Breaking changes from 1.0 back to 0.46, newest first, with the fix for each. Rea
 Never skip the cache clear. Compiled PHP from an older install can reference renamed core types and fail to load.
 
 Going to 1.0 from 0.49 or later? Read [1.0](#1-0) below, then the [full 1.0 upgrade guide](https://github.com/phel-lang/phel-lang/blob/main/docs/migration/upgrade-0.49-to-1.0.md). Run `phel lint` after upgrading: it finds invalid bindings, malformed literals and conflicting names.
+
+## 1.1
+
+Code that compiles with 1.0 compiles with 1.1. What some forms return changes:
+
+| 1.0 | 1.1 |
+|---|---|
+| `(get {:a nil} :a :none)` gave `:none`, `get-in` too | They give the stored `nil`, as in Clojure. Write `(or (get m :a) :none)` where `nil` should take the default |
+| `doseq` over a record or struct gave its values | It gives `[key value]` entries. Use `(doseq [v :in point] ...)` for the values |
+| `re-find` and the other regex functions gave a named group by its name and its number | By its number only: `(re-find #"(?<n>\d+)" "a12")` is `["12" "12"]` |
+| Quoted code dropped its metadata | It keeps it. A mark in a macro template, such as `^:private` or `^int`, now has an effect |
+| `load-file` at a prompt moved you to the namespace of the file | You stay in yours. Use `(in-ns other.file)` to go there |
+| Without `phel-config.php`, any file could replace a library namespace | Only a file at its path can, such as `src/phel/walk.phel` for `phel.walk` |
+| `cache:warm` passed over a Facade with a syntax error | It names the file and exits with 1 |
+| `phel profile:report` | Removed. Use `phel profile` |
+| `gacela-project/gacela` `^2.8` | `^2.13` |
+| PHP API, implementers only: `CommandFacadeInterface::getRuntimeErrorDetails()` | Returns the parts of the error report |
+
+With the PHAR, download 1.1 once: its `self-update` takes over from there. See [PHAR](/documentation/installation/#phar-no-project-setup).
 
 ## 1.0
 

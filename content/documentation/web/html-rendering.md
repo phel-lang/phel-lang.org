@@ -63,7 +63,7 @@ Use `if` or `when` inside the tree. A `nil` body renders nothing:
   (:require phel.html :refer [html]))
 
 (html [:div [:p "a"] (when false [:p "b"])])         ; => "<div><p>a</p></div>"
-(html [:ul (for [i :in [3 4 5]] [:li i])])          ; => "<ul><li>3</li><li>4</li><li>5</li></ul>"
+(html [:ul (for [i [3 4 5]] [:li i])])              ; => "<ul><li>3</li><li>4</li><li>5</li></ul>"
 ```
 
 {% <callout kind="warning"> %}
@@ -72,7 +72,7 @@ Write each `for` inside the vector literal you pass to `html`. `html` is a macro
 
 <!-- phel-test: skip -->
 ```phel
-(defn item-list [xs] [:ul (for [x :in xs] [:li x])])
+(defn item-list [xs] [:ul (for [x xs] [:li x])])
 (html (item-list [1 2]))
 ; throws: [:li 1] is not a valid element name.
 ```
@@ -85,7 +85,7 @@ Keep the loop inline and move the markup for one item into a helper:
 
 (defn item [x] [:li x])
 
-(html [:ul (for [x :in [1 2]] (item x))])
+(html [:ul (for [x [1 2]] (item x))])
 ; => "<ul><li>1</li><li>2</li></ul>"
 ```
 

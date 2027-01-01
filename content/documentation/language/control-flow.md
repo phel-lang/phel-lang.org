@@ -162,19 +162,27 @@ Most loops are shorter with `for`, `map`, `filter`, or `reduce`. Use `loop` when
 `for` builds a vector from one or more collections. It combines iteration, filtering, and local bindings:
 
 ```phel
-(for [x :in [1 2 3 4 5 6]
+(for [x [1 2 3 4 5 6]
       :when (even? x)]
   (* x x)) ; => [4 16 36]
 ```
 
-Each binding is `name :verb expr`. The name can destructure, like in `let`:
+Each binding is `name expr`, as in Clojure. The name can destructure, like in `let`. A map gives its `[key value]` entries:
+
+```phel
+(for [[k v] {:a 1 :b 2}] [v k]) ; => [[1 :a] [2 :b]]
+```
+
+A verb between the name and the collection picks what to walk:
 
 | Verb | Iterates over | Example | Result |
 |------|---------------|---------|--------|
-| `:in` | values | `(for [x :in [1 2]] x)` | `[1 2]` |
+| `:in` | values, also of a map | `(for [x :in {:a 1}] x)` | `[1]` |
 | `:range` | a `[start end step?]` range | `(for [x :range [0 3]] x)` | `[0 1 2]` |
 | `:keys` | keys or indexes | `(for [k :keys {:a 1 :b 2}] k)` | `[:a :b]` |
-| `:pairs` | `[key value]` pairs | `(for [[k v] :pairs {:a 1}] [v k])` | `[[1 :a]]` |
+| `:pairs` | `[key value]` pairs, with the index for a vector | `(for [[i v] :pairs [:a :b]] [i v])` | `[[0 :a] [1 :b]]` |
+
+Plain bindings need Phel 1.1. Verbs work in every version.
 
 Modifiers go after a binding:
 
@@ -188,11 +196,11 @@ Modifiers go after a binding:
 Several bindings nest, like nested loops:
 
 ```phel
-(for [x :in [1 2]
-      y :in [:a :b]]
+(for [x [1 2]
+      y [:a :b]]
   [x y]) ; => [[1 :a] [1 :b] [2 :a] [2 :b]]
 
-(for [[k v] :pairs {:a 1 :b 2 :c 3}
+(for [[k v] {:a 1 :b 2 :c 3}
       :reduce [m {}]]
   (assoc m k (inc v))) ; => {:a 2 :b 3 :c 4}
 ```
@@ -212,7 +220,7 @@ Unlike Clojure's `for`, it returns a vector, not a lazy sequence.
 (foreach [k v {"a" 1 "b" 2}]
   (println k v)) ; prints a 1, b 2
 
-(dofor [x :in [1 2 3 4] :when (even? x)]
+(dofor [x [1 2 3 4] :when (even? x)]
   (println x)) ; prints 2, 4
 ```
 

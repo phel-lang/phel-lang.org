@@ -41,7 +41,7 @@ Every command works the same way:
 
 ```bash
 php phel.phar repl
-php phel.phar run src/main.phel
+php phel.phar src/main.phel
 php phel.phar test --filter foo
 ```
 
@@ -68,7 +68,21 @@ Phel libraries depend on `phel-lang/phel-lang`, so Composer also puts a copy of 
 
 When the PHAR and `vendor/` hold the same PHP package, classes load from the PHAR first, unless Composer loads them earlier through `autoload.files`; the PHAR then prints a warning. `doctor` also lists the Phel libraries it found and any package whose versions differ.
 
-To upgrade, download a newer `phel.phar` over the old one.
+To upgrade, run `self-update`. It installs the newest release of the same major version and checks its checksum:
+
+```bash
+php phel.phar self-update --check     # only say whether there is a newer release
+php phel.phar self-update
+php phel.phar self-update --rollback  # back to the version before
+```
+
+The PHAR of 1.0.0 and older has no `self-update`: download the new `phel.phar` over the old one once.
+
+To prove that a PHAR was built from its release tag (1.1.0 and later), use the [GitHub CLI](https://cli.github.com/):
+
+```bash
+gh attestation verify phel.phar -R phel-lang/phel-lang
+```
 
 ## Quick launch (no PHP, no Docker)
 
@@ -91,7 +105,7 @@ phel run src/main.phel
 
 | Variable | Default | Effect |
 |---|---|---|
-| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.0.0`. On PHP below 8.6, `latest` stops at `1.0.0-rc3`, the last release that runs there |
+| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.1.0`. On PHP below 8.6, `latest` stops at `1.0.0-rc3`, the last release that runs there |
 | `PHP_VERSION` | `8.5.8` | Pin a [static PHP build](https://dl.static-php.dev/static-php-cli/common/). Only the default has a pinned checksum |
 | `PREFIX` | `${TMPDIR}/phel-quick`, or `/tmp/phel-quick-$UID` | Where everything is downloaded |
 | `PHEL_FORCE` | `0` | `1` downloads again instead of reusing |

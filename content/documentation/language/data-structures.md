@@ -61,12 +61,13 @@ Add at the end with `conj`. Replace by index with `assoc`. Drop the last element
 
 A map stores key-value pairs, each key once. Keys are usually keywords, but any value can be a key.
 
-Build one with a literal, `{:name "Alice" :age 30}`, or with `hash-map`. Read with `get`, or call the keyword as a function. Both accept a default:
+Build one with a literal, `{:name "Alice" :age 30}`, or with `hash-map`. Read with `get`, or call the keyword as a function. Both accept a default for a missing key. A stored `nil` is not missing:
 
 ```phel
 (get {:a 1 :b 2} :a)      ; => 1
 (get {:a 1 :b 2} :c 0)    ; => 0
 (:a {:a 1 :b 2})          ; => 1
+(get {:a nil} :a 0)       ; => nil
 (contains? {:a 1} :a)     ; => true
 ```
 

@@ -8,7 +8,7 @@ stage = "Functional core"
 goals = [
   "Write recursive functions with a clear base case",
   "Use `loop` and `recur` with an accumulator, and know why `recur` exists",
-  "Build sequences with `for` and its `:in`, `:range`, `:when`, and `:let` clauses",
+  "Build sequences with `for` and its `:range`, `:when`, and `:let` clauses",
   "Run side effects with `foreach` and `dotimes`",
   "Work with infinite lazy sequences from `iterate`, `repeat`, and `cycle`",
 ]
@@ -271,23 +271,23 @@ You cannot know in advance how many steps you need, so `map` or `range` do not f
 
 ## for comprehensions
 
-`for` builds a vector from one or more bindings. `:in` walks a collection and `:range` walks numbers. `:when` skips items and `:let` names an intermediate value.
+`for` builds a vector from one or more bindings. `[x xs]` walks a collection and `:range` walks numbers. `:when` skips items and `:let` names an intermediate value.
 
 ```phel
-(for [x :in [1 2 3]] (* x 10)) ; => [10 20 30]
+(for [x [1 2 3]] (* x 10)) ; => [10 20 30]
 ```
 
 {% <question difficulty="easy" kind="predict"> %}
 What does each `for` return?
 <!-- phel-test: skip -->
 ```phel
-(for [x :in [1 2 3 4 5 6] :when (even? x)] (* x x))
+(for [x [1 2 3 4 5 6] :when (even? x)] (* x x))
 (for [n :range [1 20] :when (= 0 (rem n 5))] n)
 ```
 {% </question> %}
 {% <solution> %}
 ```phel
-(for [x :in [1 2 3 4 5 6] :when (even? x)] (* x x)) ; => [4 16 36]
+(for [x [1 2 3 4 5 6] :when (even? x)] (* x x)) ; => [4 16 36]
 (for [n :range [1 20] :when (= 0 (rem n 5))] n)     ; => [5 10 15]
 ```
 `:when` drops the items that fail the test. `:range [1 20]` works like `(range 1 20)`, so 20 is not included.
@@ -312,8 +312,8 @@ Give `for` two bindings, one after the other.
 (def ranks [:ace :king :queen])
 
 (def deck
-  (for [s :in suits
-        r :in ranks]
+  (for [s suits
+        r ranks]
     [s r]))
 
 (take 4 deck) ; => ([:hearts :ace] [:hearts :king] [:hearts :queen] [:diamonds :ace])

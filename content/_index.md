@@ -130,7 +130,7 @@ aliases = ["/documentation/why-phel/", "/documentation/reference/in-the-wild/"]
   (to-array [1 2 3 4]))
 ; => 10
 
-(.format (new \DateTime) "Y")
+(.format (new \DateTime "2026-12-19") "Y")
 ; => "2026"
 ```
 
