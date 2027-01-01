@@ -157,4 +157,4 @@ Tag the hot function. Then prove it with `--ab`.
 
 Stop trusting the second run. Measure in pairs.
 
-Shipped in [Phel 0.53](/releases/0-53-floor-raised/). Upgrade notes: [0.53](/documentation/reference/upgrading/#0-53).
+Shipped in [Phel 0.53](/releases/0-53/). Upgrade notes: [0.53](/documentation/reference/upgrading/#0-53).

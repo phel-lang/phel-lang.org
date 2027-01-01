@@ -148,4 +148,4 @@ return (new PhelConfig())
 
 Wrap the function. Run it once. Read the tree.
 
-Shipped in [Phel 0.49](/releases/0-49-arity-lane/). Upgrade notes: [0.49](/documentation/reference/upgrading/#0-49).
+Shipped in [Phel 0.49](/releases/0-49/). Upgrade notes: [0.49](/documentation/reference/upgrading/#0-49).

@@ -160,4 +160,4 @@ Tests can opt in or out with metadata:
 
 Run `phel mutate` once on the code you trust most. Read what survives.
 
-Shipped in [Phel 0.51](/releases/0-51-only-once/). Upgrade notes: [0.51](/documentation/reference/upgrading/#0-51).
+Shipped in [Phel 0.51](/releases/0-51/). Upgrade notes: [0.51](/documentation/reference/upgrading/#0-51).

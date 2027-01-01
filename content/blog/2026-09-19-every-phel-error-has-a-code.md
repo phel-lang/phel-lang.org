@@ -170,4 +170,4 @@ in src/app/cart.phel:3
 
 Next time CI fails, read the code first. Then ask `phel explain`.
 
-Shipped in [Phel 0.52](/releases/0-52-honest-output/). Upgrade notes: [0.52](/documentation/reference/upgrading/#0-52).
+Shipped in [Phel 0.52](/releases/0-52/). Upgrade notes: [0.52](/documentation/reference/upgrading/#0-52).

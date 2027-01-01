@@ -124,4 +124,4 @@ All three tools are covered in more depth in the [debugging guide](/documentatio
 
 Stop guessing what a value is. Look at it.
 
-Shipped in [Phel 0.48](/releases/0-48-step-into/). Upgrade notes: [0.48](/documentation/reference/upgrading/#0-48).
+Shipped in [Phel 0.48](/releases/0-48/). Upgrade notes: [0.48](/documentation/reference/upgrading/#0-48).
