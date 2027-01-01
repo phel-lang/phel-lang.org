@@ -178,11 +178,11 @@ grep -rnE ",[A-Za-z0-9_(\[{'\`~@:*+-]" --include='*.phel' src/ tests/
 
 ## 0.49
 
-No breaking changes. [0.49 release notes](/releases/0-49-arity-lane/).
+No breaking changes. [0.49 release notes](/releases/0-49/).
 
 ## 0.48
 
-No breaking changes. [0.48 release notes](/releases/0-48-step-into/).
+No breaking changes. [0.48 release notes](/releases/0-48/).
 
 ## 0.47
 
