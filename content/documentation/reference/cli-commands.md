@@ -80,6 +80,14 @@ vendor/bin/phel run src/cli.phel --name Alice
 
 Arguments after the path reach your code as `*argv*`, here `["--name" "Alice"]`. The path can also be a namespace.
 
+A file runs without `run`, too. A file with the name of a command needs its path, as in `phel ./doc`:
+
+```bash
+vendor/bin/phel src/cli.phel --name Alice
+```
+
+So a script can start with `#!/usr/bin/env phel` when `phel` is on your `PATH`.
+
 | Flag | Effect |
 |---|---|
 | `-t`, `--with-time` | Print time and memory used after the run |
@@ -339,7 +347,7 @@ vendor/bin/phel cache:warm --clear --attributes
 
 `cache:clear` removes the compiled-code, namespace and temp caches and empties the OPcache file cache. Run it after every upgrade. `cache:warm` pre-resolves module classes for production; `-c`, `--clear` starts fresh and `-a`, `--attributes` also caches `#[ServiceMap]` attributes.
 
-Runtime state (cache, REPL history, error log) lives under `.phel/`. Move it with `withPhelDir('...')` or `PHEL_DIR`.
+Runtime state (cache, REPL history, error log) lives under `.phel/`. Move it with `withPhelDir('...')` or `PHEL_DIR`. Outside a project, `phel eval`, `phel doc` and scripts keep it in `~/.cache/phel` (`~/Library/Caches/phel` on macOS).
 
 ## Tooling commands
 
@@ -353,7 +361,7 @@ vendor/bin/phel ns                                    # list loaded namespaces
 vendor/bin/phel ns phel.core --simple                 # inspect one, names only
 ```
 
-`vendor/bin/phel list` also shows `debug:*`, `list:modules`, `profile:report` and `validate:config`. They inspect Phel's internal modules.
+`vendor/bin/phel list` also shows `debug:*` and `validate:config`. They inspect Phel's internal modules.
 
 ## Agent install
 

@@ -11,8 +11,8 @@
     "require": {
         "php": ">=8.6",
         "ext-json": "*",
-        "phel-lang/phel-lang": "^1.0",
-        "gacela-project/gacela": "^2.9"
+        "phel-lang/phel-lang": "^1.1",
+        "gacela-project/gacela": "^2.13"
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",

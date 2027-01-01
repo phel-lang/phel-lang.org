@@ -119,7 +119,7 @@ Works in `let`, `fn`, `defn`, `loop`, and `for`.
 
 (loop [acc 0 i 10]
   (if (= i 0) acc (recur (+ acc i) (dec i))))    ; => 55
-(for [x :in [1 2 3 4] :when (even? x)] (* x 10)) ; => [20 40]
+(for [x [1 2 3 4] :when (even? x)] (* x 10))     ; => [20 40]
 (for [x :range [0 3]] x)           ; => [0 1 2]
 (foreach [v [1 2 3]] (print v))    ; side effects, returns nil
 (dotimes [i 3] (print i))          ; prints 012

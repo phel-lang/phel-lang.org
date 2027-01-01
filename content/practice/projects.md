@@ -227,7 +227,7 @@ Add a product `catalog`, then write `line-items` and `subtotal`. `line-items` re
 ```
 {% </question> %}
 {% <hint> %}
-`for` with `:pairs` walks a map as `[key value]` pairs. A `:let` inside `for` can destructure the catalog entry.
+`for` walks a map as `[key value]` entries. A `:let` inside `for` can destructure the catalog entry.
 {% </hint> %}
 {% <solution> %}
 ```phel
@@ -242,7 +242,7 @@ Add a product `catalog`, then write `line-items` and `subtotal`. `line-items` re
    (assoc cart sku (+ (get cart sku 0) qty))))
 
 (defn line-items [cart]
-  (for [[sku qty] :pairs cart
+  (for [[sku qty] cart
         :let [{name :name price :price} (get catalog sku)]]
     {:sku sku :name name :qty qty :total (* qty price)}))
 
@@ -290,7 +290,7 @@ Destructure `:type` from the rule and branch with `case`. `quot` divides and dro
    (assoc cart sku (+ (get cart sku 0) qty))))
 
 (defn line-items [cart]
-  (for [[sku qty] :pairs cart
+  (for [[sku qty] cart
         :let [{name :name price :price} (get catalog sku)]]
     {:sku sku :name name :qty qty :total (* qty price)}))
 
@@ -353,7 +353,7 @@ A small `money` helper can format cents with `(format "%d.%02d" (quot cents 100)
    (assoc cart sku (+ (get cart sku 0) qty))))
 
 (defn line-items [cart]
-  (for [[sku qty] :pairs cart
+  (for [[sku qty] cart
         :let [{name :name price :price} (get catalog sku)]]
     {:sku sku :name name :qty qty :total (* qty price)}))
 
@@ -1135,8 +1135,8 @@ Two `for` bindings over `[-1 0 1]` give 9 offsets. Skip `[0 0]` with `:when`.
 {% <solution> %}
 ```phel
 (defn neighbors [[x y]]
-  (for [dx :in [-1 0 1]
-        dy :in [-1 0 1]
+  (for [dx [-1 0 1]
+        dy [-1 0 1]
         :when (not (and (= dx 0) (= dy 0)))]
     [(+ x dx) (+ y dy)]))
 
@@ -1164,8 +1164,8 @@ Only cells next to a live cell can be alive next tick. `(mapcat neighbors board)
 {% <solution> %}
 ```phel
 (defn neighbors [[x y]]
-  (for [dx :in [-1 0 1]
-        dy :in [-1 0 1]
+  (for [dx [-1 0 1]
+        dy [-1 0 1]
         :when (not (and (= dx 0) (= dy 0)))]
     [(+ x dx) (+ y dy)]))
 
@@ -1200,8 +1200,8 @@ Add input and output. Write `parse-board`, which reads a board from strings (`#`
 {% <solution> %}
 ```phel
 (defn neighbors [[x y]]
-  (for [dx :in [-1 0 1]
-        dy :in [-1 0 1]
+  (for [dx [-1 0 1]
+        dy [-1 0 1]
         :when (not (and (= dx 0) (= dy 0)))]
     [(+ x dx) (+ y dy)]))
 
@@ -1253,8 +1253,8 @@ Run the simulation. Write `run-life`, which takes the starting rows and a number
 {% <solution> %}
 ```phel
 (defn neighbors [[x y]]
-  (for [dx :in [-1 0 1]
-        dy :in [-1 0 1]
+  (for [dx [-1 0 1]
+        dy [-1 0 1]
         :when (not (and (= dx 0) (= dy 0)))]
     [(+ x dx) (+ y dy)]))
 

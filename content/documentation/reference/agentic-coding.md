@@ -133,7 +133,7 @@ Agents that cannot run `phel` can fetch `https://phel-lang.org/agentic-coding.md
 (loop [acc 0 n 10]
   (if (zero? n) acc (recur (+ acc n) (dec n))))
 
-(for [x :in xs :when (odd? x)] (* x x))  ; returns a vector
+(for [x xs :when (odd? x)] (* x x))      ; returns a vector
 (doseq [x xs] (println x))               ; effects, returns nil
 
 #(* % 2)                           ; one arg
