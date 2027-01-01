@@ -144,4 +144,4 @@ The move is mechanical. `php/new` becomes `new`, `(php/-> obj (m a))` becomes `(
 
 One spelling per idea. The one Clojure already taught you.
 
-Shipped in [Phel 0.50](/releases/0-50-the-last-zero/). Upgrade notes: [0.50](/documentation/reference/upgrading/#0-50).
+Shipped in [Phel 0.50](/releases/0-50/). Upgrade notes: [0.50](/documentation/reference/upgrading/#0-50).

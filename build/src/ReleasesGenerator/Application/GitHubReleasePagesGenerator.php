@@ -13,6 +13,21 @@ final readonly class GitHubReleasePagesGenerator
     private const string REPO_URL = 'https://github.com/phel-lang/phel-lang';
 
     /**
+     * Releases had a name, and their page had it in its address. Since 0.48
+     * they have none: these addresses lead to the new page.
+     */
+    private const array FORMER_SLUGS = [
+        '0.48' => '0-48-step-into',
+        '0.49' => '0-49-arity-lane',
+        '0.50' => '0-50-the-last-zero',
+        '0.51' => '0-51-only-once',
+        '0.52' => '0-52-honest-output',
+        '0.53' => '0-53-floor-raised',
+        '0.54' => '0-54-road-to-one',
+        '1.1' => '1-1-complete-phar',
+    ];
+
+    /**
      * @param list<Release> $releases All releases belonging to one minor version.
      * @param array<string, string> $slugsByMinor Page slug per minor key (e.g. "0.7"),
      *     used to point legacy blog release links at their release page.
@@ -43,7 +58,7 @@ final readonly class GitHubReleasePagesGenerator
         $sorted = $this->sortByPatchDesc($releases);
         $headline = $this->findHeadline($sorted);
         $base = $headline->getMinorDashKey();
-        $suffix = $this->extractNameSuffix($headline->name, $headline->getVersion());
+        $suffix = $this->nameSuffixOf($headline);
 
         if ($suffix === '') {
             return $base;
@@ -132,6 +147,11 @@ final readonly class GitHubReleasePagesGenerator
 
         $aliases[] = "/releases/v{$headline->getMinorDashKey()}/";
 
+        $formerSlug = self::FORMER_SLUGS[$headline->getMinorKey()] ?? null;
+        if ($formerSlug !== null) {
+            $aliases[] = "/releases/{$formerSlug}/";
+        }
+
         $canonical = "/releases/{$slug}/";
         $aliases = array_filter(
             array_unique($aliases),
@@ -144,11 +164,18 @@ final readonly class GitHubReleasePagesGenerator
     private function buildMinorTitle(Release $headline): string
     {
         $minor = $headline->getMinorKey();
-        $suffix = $this->extractNameSuffix($headline->name, $headline->getVersion());
+        $suffix = $this->nameSuffixOf($headline);
 
         return $suffix !== ''
             ? "Release: {$minor} - {$suffix}"
             : "Release: {$minor}";
+    }
+
+    private function nameSuffixOf(Release $release): string
+    {
+        return isset(self::FORMER_SLUGS[$release->getMinorKey()])
+            ? ''
+            : $this->extractNameSuffix($release->name, $release->getVersion());
     }
 
     private function extractNameSuffix(string $rawName, string $version): string
@@ -186,7 +213,8 @@ final readonly class GitHubReleasePagesGenerator
     {
         $anchor = '<a id="v' . str_replace('.', '-', $release->getVersion()) . '"></a>';
 
-        $name = trim($release->name) !== '' ? trim($release->name) : $release->getVersion();
+        $hasName = trim($release->name) !== '' && !isset(self::FORMER_SLUGS[$release->getMinorKey()]);
+        $name = $hasName ? trim($release->name) : $release->getVersion();
         // "0.22.0 – Title" reads as "0.22.0 - Title", matching the page title separator.
         $heading = "## " . str_replace([' – ', ' — '], ' - ', $this->stripLeadingReleasePrefix($name));
 
