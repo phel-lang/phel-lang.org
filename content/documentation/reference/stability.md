@@ -9,7 +9,7 @@ Phel is at **{{ <phel_version /> }}**. This page describes what every `1.x` rele
 
 ## Three promises
 
-1. **Language.** Phel source that compiles on `1.0.0` compiles on every later `1.x`. Reader syntax, special forms and the public `phel.*` core API do not break inside the major. The frozen list is [the language surface spec](https://github.com/phel-lang/phel-lang/blob/main/docs/spec/language-surface.md).
+1. **Language.** Phel source that compiles on `1.0` compiles on every later `1.x`. Reader syntax, special forms and the public `phel.*` core API do not break inside the major. The frozen list is [the language surface spec](https://github.com/phel-lang/phel-lang/blob/main/docs/spec/language-surface.md).
 2. **Embedding.** The public PHP API follows semver, so a project that calls Phel from PHP can take `1.x` updates without reading a diff.
 3. **Command line.** The parts of `phel` a program reads follow semver, so an editor plugin or a CI script can take `1.x` updates the same way.
 

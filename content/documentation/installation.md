@@ -76,7 +76,7 @@ php phel.phar self-update
 php phel.phar self-update --rollback  # back to the version before
 ```
 
-The PHAR of 1.0.0 and older has no `self-update`: download the new `phel.phar` over the old one once.
+A PHAR before 1.1 has no `self-update`: download the new `phel.phar` over the old one once.
 
 To prove that a PHAR was built from its release tag (1.1.0 and later), use the [GitHub CLI](https://cli.github.com/):
 
@@ -105,7 +105,7 @@ phel run src/main.phel
 
 | Variable | Default | Effect |
 |---|---|---|
-| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.1.0`. On PHP below 8.6, `latest` stops at `1.0.0-rc3`, the last release that runs there |
+| `PHEL_VERSION` | `latest` | Pin a Phel release, e.g. `1.1.0`. On PHP below 8.6, `latest` stops at the last release that runs there, the third release candidate of 1.0 |
 | `PHP_VERSION` | `8.5.8` | Pin a [static PHP build](https://dl.static-php.dev/static-php-cli/common/). Only the default has a pinned checksum |
 | `PREFIX` | `${TMPDIR}/phel-quick`, or `/tmp/phel-quick-$UID` | Where everything is downloaded |
 | `PHEL_FORCE` | `0` | `1` downloads again instead of reusing |
