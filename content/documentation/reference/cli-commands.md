@@ -361,7 +361,7 @@ vendor/bin/phel ns                                    # list loaded namespaces
 vendor/bin/phel ns phel.core --simple                 # inspect one, names only
 ```
 
-`vendor/bin/phel list` also shows `debug:*`, `list:modules` and `validate:config`. They inspect Phel's internal modules.
+`vendor/bin/phel list` also shows `debug:*` and `validate:config`. They inspect Phel's internal modules.
 
 ## Agent install
 
