@@ -1,8 +1,7 @@
 ---
 name: update-phel
 description: Use to bump phel-lang/phel-lang to a new release in this site repo. Triggers on "update phel", "bump phel", "upgrade phel-lang", "new phel release".
-x-claude:
-  model: sonnet
+model: balanced
 ---
 
 # Update phel-lang

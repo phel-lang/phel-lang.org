@@ -7,6 +7,9 @@ description = "The official website of the Phel language. Phel is a functional p
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = false
 
+# Instructions for coding agents, not pages
+ignored_content = ["**/AGENTS.md"]
+
 # Generated pages never call components, and Phel samples in them can hold `{{` or `{#`.
 skip_content_templating = [
   "documentation/reference/api/**",

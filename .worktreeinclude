@@ -9,7 +9,6 @@
 /.claude/agents/
 /.claude/hooks/
 /.claude/launch.json
-/.claude/rules/
 /.claude/settings.json
 /.claude/settings.local.json
 /.claude/skills/
@@ -18,9 +17,5 @@
 /.codex/environments/
 /.codex/hooks.json
 /.codex/rules/
-/AGENTS.md
-/CLAUDE.md
 /agnostic-ai.local.yaml
-/content/AGENTS.md
-/content/practice/AGENTS.md
 # <<< agnostic-ai (managed) <<<

@@ -1,8 +1,7 @@
 ---
 name: phel-lang
 description: Use when writing or checking Phel code, .phel files, phel-config.php, phel CLI commands, or Phel snippets in markdown docs.
-x-claude:
-  model: sonnet
+model: balanced
 ---
 
 # Phel

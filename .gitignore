@@ -49,12 +49,6 @@ cache/
 /content/releases/*
 !/content/releases/_index.md
 
-# AI CLI state and output: generated from .agnostic-ai/ by `agnostic-ai sync`,
-# plus local sessions and worktrees.
-/.claude/
-/.codex/
-/.agents/
-
 # >>> agnostic-ai (managed) >>>
 # Generated paths. Edit specs, not this block. Run `agnostic-ai sync` to refresh.
 # Not committed: a fresh clone or `git worktree` lacks these until `agnostic-ai sync` runs (e.g. a post-checkout hook).
@@ -70,7 +64,6 @@ cache/
 /.claude/hooks/
 /.claude/launch.json
 /.claude/launch.json.bak
-/.claude/rules/
 /.claude/scheduled_tasks.lock
 /.claude/scheduled_tasks.lock.bak
 /.claude/settings.json
@@ -86,13 +79,5 @@ cache/
 /.codex/hooks.json
 /.codex/hooks.json.bak
 /.codex/rules/
-/AGENTS.md
-/AGENTS.md.bak
-/CLAUDE.md
-/CLAUDE.md.bak
 /agnostic-ai.local.yaml
-/content/AGENTS.md
-/content/AGENTS.md.bak
-/content/practice/AGENTS.md
-/content/practice/AGENTS.md.bak
 # <<< agnostic-ai (managed) <<<

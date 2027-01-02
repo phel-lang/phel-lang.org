@@ -1,10 +1,7 @@
 ---
 description: Read-only reviewer for docs, practice and blog changes on phel-lang.org. Checks facts against the Phel runtime, links, aliases, voice and generated-file boundaries.
 name: content-reviewer
-model:
-  claude: sonnet
-  codex: gpt-5.6-sol
-effort: high
+model: strong
 readonly: true
 x-claude:
     tools: [Read, Glob, Grep, Bash]
