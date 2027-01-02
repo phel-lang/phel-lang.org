@@ -57,7 +57,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        # Apple silicon machines are often not free, so only the weekly run waits for one.
+        os:
+          - ubuntu-latest
+          - ubuntu-24.04-arm
+          - ${{ github.event_name == 'schedule' && 'macos-latest' || 'macos-15-intel' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -199,7 +203,7 @@ jobs:
               _PHEL_GET_PHAR_URL=https://github.com/phel-lang/phel-lang/releases/download/v1.0.0/phel.phar
             }
             PREFIX="$2" _phel_get_main
-          ' _ "$definitions" "$prefix" 2>"$log"
+          ' _ "$definitions" "$prefix" 2>"$log" || { cat "$log"; exit 1; }
           grep -q "Phel 1.0.0 needs PHP 8.6, using Phel 1.0.0-rc3" "$log" || { cat "$log"; exit 1; }
           grep -q 'phel-1.0.0-rc3/phel.phar' "$prefix/bin/phel" || { cat "$prefix/bin/phel"; exit 1; }
           out="$("$prefix/bin/phel" --version)"
