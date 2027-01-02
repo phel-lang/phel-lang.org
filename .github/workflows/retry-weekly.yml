@@ -1,0 +1,25 @@
+name: Retry the weekly run
+
+# The weekly run can fail without a fault: no Apple silicon machine is free for
+# 15 minutes, or a download is refused. This starts its failed jobs again, up to
+# the fifth attempt.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    if: >-
+      github.event.workflow_run.event == 'schedule'
+      && github.event.workflow_run.conclusion == 'failure'
+      && github.event.workflow_run.run_attempt < 5
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh run rerun ${{ github.event.workflow_run.id }} --failed --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
