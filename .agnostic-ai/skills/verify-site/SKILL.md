@@ -1,8 +1,7 @@
 ---
 name: verify-site
 description: Run the full phel-lang.org gate before a push, then confirm the deploy is live. Trigger on "verify", "check the site", "run the gate", or before pushing content, template or build changes.
-x-claude:
-  model: sonnet
+model: balanced
 ---
 
 # Verify the site

@@ -1,24 +1,18 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/Chemaclass/agnostic-ai/v0.91.0/docs/schemas/config.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Chemaclass/agnostic-ai/v0.107.0/docs/schemas/config.schema.json
 version: 1
-requires: ">=0.91.0"
+requires: ">=0.107.0"
 
-sources:
-  agents: .agnostic-ai/agents
-  skills: .agnostic-ai/skills
-  rules: .agnostic-ai/rules
-  hooks: .agnostic-ai/hooks
-  mcps: .agnostic-ai/mcps
-  commands: .agnostic-ai/commands
-  settings: .agnostic-ai/settings
-  reviews: .agnostic-ai/reviews
-  environments: .agnostic-ai/environments
-  ignore: .agnostic-ai/ignore
+builtins: [autosync]
 
 targets:
   - claude
   - codex
 
 on-unsupported: warn
+
+models:
+  strong: {claude: opus, codex: sol, effort: high}
+  balanced: {claude: sonnet, codex: terra, effort: medium}
 
 # Codex has no portable permissions: its exec policies mirror
 # .agnostic-ai/settings/permissions.yaml as command prefixes.
@@ -52,3 +46,5 @@ outputs:
 
 gitignore:
   enabled: true
+  # Cloud agents start from a clone, so commit the instructions they read.
+  commit: [instructions]

@@ -1,8 +1,7 @@
 ---
 name: commit
 description: Use when asked to commit changes ("commit", "/commit").
-x-claude:
-  model: sonnet
+model: balanced
 ---
 
 # Commit
